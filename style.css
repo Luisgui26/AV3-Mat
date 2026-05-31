@@ -1,0 +1,363 @@
+/*
+  Estilo geral da página.
+  A proposta visual combina aparência acadêmica com um acabamento moderno,
+  priorizando contraste, legibilidade e responsividade.
+*/
+:root {
+  --bg: #f3f6fb;
+  --surface: #ffffff;
+  --surface-soft: #eef3fb;
+  --text: #132238;
+  --muted: #55657d;
+  --primary: #1f5eff;
+  --primary-dark: #1744bb;
+  --border: #d7e0ee;
+  --success: #136f4c;
+  --warning: #8c5a00;
+  --danger: #b42318;
+  --shadow: 0 18px 50px rgba(19, 34, 56, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(31, 94, 255, 0.12), transparent 30%),
+    linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
+  min-height: 100vh;
+}
+
+.container {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+.hero {
+  padding: 2rem 0 1.5rem;
+}
+
+.hero__content {
+  background: linear-gradient(135deg, rgba(31, 94, 255, 0.12), rgba(19, 34, 56, 0.04));
+  border: 1px solid rgba(31, 94, 255, 0.12);
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: var(--shadow);
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 1rem;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1.08;
+}
+
+.lead {
+  margin-bottom: 1rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 72ch;
+}
+
+.hero__badge {
+  display: inline-block;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  background: rgba(31, 94, 255, 0.08);
+  color: var(--primary-dark);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.25rem;
+  padding-bottom: 2rem;
+}
+
+.single-column {
+  grid-template-columns: 1fr;
+  max-width: 760px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.card h2 {
+  margin-bottom: 0.85rem;
+  font-size: 1.45rem;
+}
+
+.card p,
+.card li {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.form {
+  margin-top: 1.25rem;
+}
+
+.form label {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.input-group {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem;
+}
+
+input {
+  width: 100%;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  font-size: 1rem;
+  color: var(--text);
+  background: #fff;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus {
+  border-color: rgba(31, 94, 255, 0.65);
+  box-shadow: 0 0 0 4px rgba(31, 94, 255, 0.14);
+}
+
+small {
+  display: inline-block;
+  margin-top: 0.45rem;
+  color: var(--muted);
+}
+
+.btn {
+  border: none;
+  border-radius: 14px;
+  padding: 0.95rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  box-shadow: 0 10px 20px rgba(31, 94, 255, 0.24);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.result-panel {
+  margin-top: 1.5rem;
+}
+
+.result-box {
+  margin-top: 0.75rem;
+  padding: 1rem 1.1rem;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  min-height: 120px;
+  white-space: pre-line;
+  line-height: 1.7;
+}
+
+.result-box--empty {
+  color: var(--muted);
+}
+
+.result-box--success {
+  background: rgba(19, 111, 76, 0.08);
+  border-color: rgba(19, 111, 76, 0.2);
+  color: var(--success);
+}
+
+.result-box--info {
+  background: rgba(31, 94, 255, 0.08);
+  border-color: rgba(31, 94, 255, 0.2);
+  color: var(--primary-dark);
+}
+
+.result-box--warning {
+  background: rgba(140, 90, 0, 0.08);
+  border-color: rgba(140, 90, 0, 0.2);
+  color: var(--warning);
+}
+
+.result-box--error {
+  background: rgba(180, 35, 24, 0.08);
+  border-color: rgba(180, 35, 24, 0.2);
+  color: var(--danger);
+}
+
+.info-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f7faff 100%);
+}
+
+.info-list {
+  margin: 1rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.analysis-grid article {
+  background: var(--surface-soft);
+  border: 1px solid rgba(215, 224, 238, 0.9);
+  border-radius: 18px;
+  padding: 1rem;
+}
+
+.math-box {
+  background: linear-gradient(135deg, rgba(31, 94, 255, 0.08), rgba(19, 34, 56, 0.03));
+}
+
+.math-line {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.math-result {
+  font-size: 1.05rem;
+  margin-bottom: 0;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 1rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+
+thead th {
+  text-align: left;
+  background: #eaf1ff;
+  color: var(--text);
+  padding: 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+
+tbody td {
+  padding: 0.9rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  color: var(--muted);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.examples-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+
+.example-item {
+  padding: 0.95rem 1rem;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: #fbfdff;
+  color: var(--muted);
+}
+
+.example-item span {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.footer {
+  padding: 0 0 2rem;
+}
+
+.footer p {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 960px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .analysis-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-top: 1rem;
+  }
+
+  .hero__content,
+  .card {
+    padding: 1.1rem;
+    border-radius: 18px;
+  }
+
+  .input-group,
+  .examples-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}

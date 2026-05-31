@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Identificador de Estado - Placas Mercosul</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero__content">
+      <p class="eyebrow">Projeto acadêmico | Placa Mercosul</p>
+      <h1>Identificador de Estado</h1>
+      <p class="lead">
+        Informe uma placa no padrão Mercosul para descobrir se ela pertence a Amapá, Pará ou
+        Roraima.
+      </p>
+    </div>
+  </header>
+
+  <main class="container main-grid single-column">
+    <section class="card">
+      <h2>Consulta da Placa</h2>
+      <p>
+        Digite uma placa Mercosul no formato <strong>LLLNLNN</strong> e clique no botão para
+        identificar o estado de origem.
+      </p>
+
+      <form id="plateForm" class="form" autocomplete="off" novalidate>
+        <label for="plateInput">Placa Mercosul</label>
+        <div class="input-group">
+          <input
+            type="text"
+            id="plateInput"
+            name="plateInput"
+            placeholder="ABC1D23"
+            maxlength="7"
+            aria-describedby="inputHelp"
+          >
+          <button type="submit" class="btn">Identificar Estado</button>
+        </div>
+        <small id="inputHelp">Entrada permitida apenas no padrão Mercosul.</small>
+      </form>
+
+      <section class="result-panel" aria-live="polite" aria-atomic="true">
+        <h3>Resultado</h3>
+        <div id="resultBox" class="result-box result-box--empty">
+          Digite uma placa para iniciar a consulta.
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Projeto acadêmico desenvolvido sem frameworks externos.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
